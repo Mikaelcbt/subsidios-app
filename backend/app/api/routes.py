@@ -107,4 +107,5 @@ async def download(job_id: str):
 
 @router.get("/health")
 async def health():
-    return {"status": "ok", "timestamp": datetime.now().isoformat()}
+    commit = os.getenv("RAILWAY_GIT_COMMIT_SHA", "")
+    return {"status": "ok", "timestamp": datetime.now().isoformat(), "versao": commit[:7] or "local"}
