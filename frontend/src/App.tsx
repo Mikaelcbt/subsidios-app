@@ -57,6 +57,7 @@ function App() {
   const [driveEscritorio, setDriveEscritorio] = useState<DriveStatus | null>(null)
   const [ehAdmin, setEhAdmin] = useState(false)
   const [recuperandoSenha, setRecuperandoSenha] = useState(false)
+  const [versao, setVersao] = useState('')
 
   const authHeaders = (): Record<string, string> => {
     const token = session?.access_token
@@ -145,6 +146,7 @@ function App() {
       checkDriveStatus()
       checkDriveEscritorio()
       checkAdmin()
+      fetch('/api/health').then(r => r.json()).then(d => setVersao(d.versao || '')).catch(() => {})
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session?.access_token])
@@ -322,6 +324,7 @@ function App() {
           />
         )}
       </main>
+      {versao && <p className="text-center text-xs text-gray-300 pb-4">versão {versao}</p>}
     </div>
   )
 }

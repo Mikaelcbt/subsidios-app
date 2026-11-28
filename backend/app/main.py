@@ -40,6 +40,7 @@ if static_dir.exists():
     @app.get("/{path:path}")
     async def serve_spa(path: str):
         file_path = static_dir / path
-        if file_path.is_file():
+        if file_path.is_file() and file_path.name != "index.html":
             return FileResponse(file_path)
-        return FileResponse(static_dir / "index.html")
+        # index.html sem cache, pra versão nova aparecer logo depois do deploy
+        return FileResponse(static_dir / "index.html", headers={"Cache-Control": "no-cache"})
